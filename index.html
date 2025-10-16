@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas de Funcionalidad Web - Evidencia GA10-220501097-AA7-EV01</title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS (animaciones al hacer scroll) - desde cdnjs -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" integrity="sha512-pv9K3G3UFgD9eVv1lWob5g2TteIu2j8m8cYf2m2f2nZ8m0eXQIGn3aLeUCF4o86w1mZ3sV8YV1WfQF0QXw4Y2g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #11162b;
+      --muted: #97a0c3;
+      --text: #e8ecff;
+      --brand1: #6c5ce7; /* morado */
+      --brand2: #00c2ff; /* cian */
+      --brand3: #2dd4bf; /* turquesa */
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --error: #ef4444;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --radius-lg: 22px;
+      --grad: linear-gradient(135deg, #1b1f3a 0%, #0b1020 60%);
+      --accent-grad: linear-gradient(135deg, #6c5ce7 0%, #00c2ff 100%);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji"}
+    img{max-width:100%;display:block}
+    a{color:var(--brand3);text-decoration:none}
+    .container{width:100%;max-width:1150px;margin:0 auto;padding:0 20px}
+
+    /* Encabezado Hero */
+    .hero{
+      position:relative;
+      padding:80px 0 40px;
+      background: radial-gradient(800px 400px at 10% 10%, rgba(108,92,231,0.25), transparent 60%),
+                  radial-gradient(800px 400px at 90% 0%, rgba(0,194,255,0.25), transparent 60%),
+                  var(--grad);
+      overflow:hidden;
+    }
+    .hero .grid{
+      display:grid;
+      grid-template-columns:1.2fr 0.8fr;
+      gap:32px;
+      align-items:center;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.06);color:#cfe3ff;
+      font-size:13px;border:1px solid rgba(255,255,255,0.08)
+    }
+    .title{
+      font-family:Poppins,Inter,sans-serif;
+      font-size:40px;line-height:1.15;margin:14px 0 12px;
+      letter-spacing:0.2px;
+    }
+    .title strong{
+      background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .subtitle{color:var(--muted);font-size:16px;max-width:680px}
+    .hero-cta{margin-top:20px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      appearance:none;border:0;cursor:pointer;
+      padding:12px 18px;border-radius:12px;font-weight:600;
+      background:var(--accent-grad);color:#05101a;box-shadow:var(--shadow);
+      transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.12)}
+    /* Hero visual mock */
+    .mock{
+      background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);
+      padding:16px;box-shadow:var(--shadow)
+    }
+    .mock .bar{
+      height:36px;border-radius:10px;background:#0e1430;border:1px solid rgba(255,255,255,0.06);
+      display:flex;align-items:center;padding:0 12px;gap:8px
+    }
+    .dot{width:10px;height:10px;border-radius:50%}
+    .dot.red{background:#ef4444}.dot.yellow{background:#f59e0b}.dot.green{background:#22c55e}
+    .url{flex:1;color:#bcd2ff;font-size:13px;opacity:.95}
+    .mock .content{
+      padding:14px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px
+    }
+    .chip{
+      background:#0d1330;border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:10px;
+      display:flex;align-items:center;gap:10px;color:#d9e6ff;font-size:14px
+    }
+    .pill{padding:3px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.2px}
+    .ok{background:rgba(34,197,94,.12);color:#86efac;border:1px solid rgba(34,197,94,.28)}
+    .warn{background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.28)}
+
+    /* Secciones */
+    section{padding:64px 0}
+    .section-title{
+      font-family:Poppins,Inter,sans-serif;font-size:26px;margin:0 0 10px
+    }
+    .section-sub{color:var(--muted);margin-bottom:24px}
+    .cards{
+      display:grid;grid-template-columns:repeat(12,1fr);gap:18px
+    }
+    .card{
+      grid-column:span 6;background:var(--card);border:1px solid rgba(255,255,255,0.06);
+      border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)
+    }
+    .card.full{grid-column:span 12}
+    .card h4{margin:0 0 8px;font-size:18px;font-weight:700}
+    .meta{color:#b8c6ef;font-size:14px;margin-bottom:10px}
+    .list{margin:10px 0 0;padding-left:16px;color:#d7e4ff}
+    .list li{margin:6px 0}
+    .icon{
+      width:38px;height:38px;border-radius:10px;display:inline-grid;place-items:center;margin-bottom:8px;
+      background:linear-gradient(135deg,rgba(108,92,231,.25),rgba(0,194,255,.25));border:1px solid rgba(255,255,255,.1)
+    }
+    .kb{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      background:#0f1532;color:#d6e4ff;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px;font-size:13px
+    }
+    .inline-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border-radius:999px;font-size:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
+    .browser-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .browser{
+      background:#0f1430;border:1px solid rgba(255,255,255,.06);border-radius:14px;overflow:hidden
+    }
+    .browser .top{
+      background:#0b122c;border-bottom:1px solid rgba(255,255,255,.06);padding:8px 10px;display:flex;align-items:center;gap:8px
+    }
+    .browser .body{padding:12px}
+    .badge-engine{font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.12);opacity:.9}
+    .engine-blink{background:rgba(0,194,255,.15);color:#8be8ff;border-color:rgba(0,194,255,.25)}
+    .engine-gecko{background:rgba(108,92,231,.15);color:#c7b7ff;border-color:rgba(108,92,231,.25)}
+    .engine-webkit{background:rgba(45,212,191,.15);color:#a7f3d0;border-color:rgba(45,212,191,.25)}
+    .diff{
+      font-size:12px;color:#cfe3ff;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+      padding:8px;border-radius:10px;margin-top:8px
+    }
+
+    /* Simulación Mobile */
+    .device{
+      width:320px;max-width:100%;margin-inline:auto;background:#0b122c;border-radius:34px;padding:14px;border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)
+    }
+    .device-notch{
+      width:120px;height:20px;background:#000;border-radius:10px;margin:0 auto 10px;
+    }
+    .device-screen{
+      background:#0e1636;border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:12px;min-height:460px
+    }
+    .skeleton{
+      height:12px;border-radius:6px;background:linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.12), rgba(255,255,255,.06));
+      background-size:200% 100%;animation:shine 2s infinite linear
+    }
+    .skeleton.big{height:28px;border-radius:10px}
+    .skeleton.mt{margin-top:8px}
+    @keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+    /* CTA band */
+    .cta{
+      margin-top:18px;padding:18px;border:1px dashed rgba(255,255,255,.14);border-radius:14px;background:rgba(255,255,255,.03)
+    }
+
+    /* Footer */
+    footer{
+      padding:32px 0;background:#0a0f1f;border-top:1px solid rgba(255,255,255,.06);color:#bcc9ef
+    }
+    .foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+    .refs a{display:block;color:#a5c8ff;margin:6px 0}
+    .social{display:flex;gap:10px;margin-top:8px}
+    .social a{
+      display:inline-grid;place-items:center;width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.04)
+    }
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .grid{grid-template-columns:1fr}
+      .cards .card{grid-column:span 12}
+      .browser-grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 560px){
+      .title{font-size:32px}
+      .browser-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="grid">
+        <div data-aos="fade-right">
+          <span class="badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#2dd4bf"><path d="M12 2l3 7h7l-5.5 4.2L18 21l-6-4-6 4 1.5-7.8L2 9h7z"/></svg>
+            realización de pruebas de funcionalidad del software.
+          </span>
+          <h1 class="title">Pruebas de funcionalidad de un sitio web <strong>publicado en internet</strong></h1>
+          <p class="subtitle">
+            Esta landing condensa un proceso claro y práctico para validar dominios, compatibilidad entre navegadores, vistas móviles y los elementos clave de prueba (funcionalidad, compatibilidad, rendimiento, seguridad y usabilidad).
+          </p>
+          <div class="hero-cta">
+            <a href="#secciones" class="btn">Explora más sobre pruebas web</a>
+            <a href="#referencias" class="btn secondary">Ver fuentes y bibliografía</a>
+          </div>
+        </div>
+        <div data-aos="fade-left">
+          <!-- Mock visual de diagnóstico -->
+          <div class="mock">
+            <div class="bar">
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+              <span class="url">https://midominio.com</span>
+              <span class="pill ok">SSL OK</span>
+            </div>
+            <div class="content">
+              <div class="chip">
+                <span class="pill ok">A 203.0.113.42</span>
+                <span class="pill ok">AAAA ::1a2b:3c4d</span>
+              </div>
+              <div class="chip">
+                <span class="pill ok">CNAME www → apex</span>
+                <span class="pill ok">NS autoritativos</span>
+              </div>
+              <div class="chip">
+                <span class="pill ok">TXT SPF/DKIM/DMARC</span>
+                <span class="pill ok">HTTP 200</span>
+              </div>
+              <div class="chip">
+                <span class="pill warn">TTFB 180ms</span>
+                <span class="pill ok">CDN activo</span>
+              </div>
+            </div>
+          </div>
+          <div class="cta">
+            Buenas prácticas iniciales: DNS propagado globalmente, HTTPS válido, registros coherentes (A/AAAA/CNAME/MX/NS), y respuesta 200 desde ubicaciones clave.
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="secciones">
+    <section class="container" data-aos="fade-up">
+      <h3 class="section-title">1) ¿Cómo verificar si un dominio está bien configurado?</h3>
+      <p class="section-sub">Puntos críticos: registros DNS correctos y propagados, nombre de dominio con WHOIS válido, y desempeño/tiempos de carga básicos.</p>
+      <div class="cards">
+        <div class="card">
+          <div class="icon">
+            <!-- DNS icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#00c2ff"><path d="M3 5h18v6H3V5zm2 2v2h14V7H5zm-2 8h18v6H3v-6zm2 2v2h14v-2H5z"/></svg>
+          </div>
+          <h4>DNS Checker (propagación)</h4>
+          <p class="meta">Comprueba A, AAAA, CNAME, MX, NS, TXT y más en decenas de DNS globales.</p>
+          <ul class="list">
+            <li>Objetivo: confirmar que los cambios están visibles globalmente (puede tardar 24–48h).</li>
+            <li>Verifica registros clave: A/AAAA (IP), CNAME (alias), MX (correo), NS (autoritativos), TXT (SPF/DKIM/DMARC).</li>
+          </ul>
+          <div class="kb">
+            Referencia: <a href="https://dnschecker.org/" target="_blank" rel="noopener">DNS Checker</a> — guía y verificador de propagación.
+          </div>
+          <p class="meta" style="margin-top:8px">
+            También útil: <a href="https://www.whatsmydns.net/" target="_blank" rel="noopener">whatsmydns.net</a> para ver resultados por país.
+          </p>
+        </div>
+        <div class="card">
+          <div class="icon">
+            <!-- WHOIS icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#6c5ce7"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm8.93 17.36l-3.9-3.9A9.953 9.953 0 0020 10a10 10 0 10-10 10c2.4 0 4.6-.84 6.36-2.24l3.9 3.9 1.41-1.41z"/></svg>
+          </div>
+          <h4>WHOIS (datos del dominio)</h4>
+          <p class="meta">Consulta registrante, fechas, estado y servidores de nombres.</p>
+          <ul class="list">
+            <li>Confirma que el dominio no está expirado y que los NS apuntan donde corresponde.</li>
+            <li>Verifica estados: clientTransferProhibited, clientHold, etc.</li>
+          </ul>
+          <div class="kb">
+            Consejo: usa el WHOIS de tu registrador o el de la autoridad del TLD. Si cambiaste de DNS/NS, valida que coincida con lo configurado.
+          </div>
+        </div>
+        <div class="card full">
+          <div class="icon">
+            <!-- Pingdom icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#2dd4bf"><path d="M3 3h18v4H3V3zm0 7h18v4H3v-4zm0 7h18v4H3v-4z"/></svg>
+          </div>
+          <h4>Pingdom Tools (tiempos y waterfall)</h4>
+          <p class="meta">Analiza velocidad, TTFB, peticiones, caché, compresión y waterfall por región.</p>
+          <div class="kb" style="margin-bottom:10px">
+            Referencia: <a href="https://tools.pingdom.com/" target="_blank" rel="noopener">Pingdom Tools</a> — identifica etapas (DNS, SSL, Connect, Wait/Receive) y errores 3xx/4xx/5xx.
+          </div>
+          <div class="inline-badge"><strong>Checklist dominio “OK”</strong></div>
+          <ul class="list">
+            <li>DNS propagado globalmente y registros coherentes (A/AAAA, CNAME www, MX, NS, TXT-SPF/DKIM/DMARC).</li>
+            <li>HTTPS válido (sin advertencias), redirección 301 a canónico, respuesta 200, sin 404/500.</li>
+            <li>TTFB razonable (< 300–500 ms en tu región objetivo) y recursos estáticos con caché/compresión.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" data-aos="fade-up">
+      <h3 class="section-title">2) ¿Una aplicación web se ve igual en todos los navegadores?</h3>
+      <p class="section-sub">
+        No exactamente. Los navegadores usan motores de renderizado distintos: Blink (Chrome/Edge), Gecko (Firefox) y WebKit (Safari). Pequeñas diferencias en implementación y soporte pueden generar variaciones visuales o de comportamiento.
+      </p>
+
+      <div class="browser-grid">
+        <div class="browser" data-aos="zoom-in">
+          <div class="top">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="badge-engine engine-blink">Chrome · Blink</span>
+          </div>
+          <div class="body">
+            <div class="skeleton big"></div>
+            <div class="skeleton mt"></div>
+            <div class="skeleton mt"></div>
+            <div class="diff">Soporta nuevas APIs rápidamente; suele priorizar rendimiento.</div>
+          </div>
+        </div>
+        <div class="browser" data-aos="zoom-in" data-aos-delay="80">
+          <div class="top">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="badge-engine engine-blink">Edge · Blink</span>
+          </div>
+          <div class="body">
+            <div class="skeleton big"></div>
+            <div class="skeleton mt"></div>
+            <div class="skeleton mt"></div>
+            <div class="diff">Muy similar a Chrome; diferencias menores por políticas/flags.</div>
+          </div>
+        </div>
+        <div class="browser" data-aos="zoom-in" data-aos-delay="160">
+          <div class="top">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="badge-engine engine-gecko">Firefox · Gecko</span>
+          </div>
+          <div class="body">
+            <div class="skeleton big"></div>
+            <div class="skeleton mt"></div>
+            <div class="skeleton mt"></div>
+            <div class="diff">Altamente alineado con estándares; algunas APIs difieren o requieren prefijos.</div>
+          </div>
+        </div>
+        <div class="browser" data-aos="zoom-in" data-aos-delay="240">
+          <div class="top">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="badge-engine engine-webkit">Safari · WebKit</span>
+          </div>
+          <div class="body">
+            <div class="skeleton big"></div>
+            <div class="skeleton mt"></div>
+            <div class="skeleton mt"></div>
+            <div class="diff">Gran optimización en Apple; en iOS todos los navegadores usan WebKit.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px">
+        <h4>Buenas prácticas de compatibilidad</h4>
+        <ul class="list">
+          <li>Prueba en los 4 principales (Chrome, Edge, Firefox, Safari) y en al menos 2 sistemas operativos.</li>
+          <li>Evita dependencias de APIs experimentales; usa polyfills o detección de características.</li>
+          <li>Revisa tipografías, rendering de fuentes y formatos de imagen (AVIF/WebP/PNG).</li>
+        </ul>
+        <p class="meta">
+          Sobre motores: ver comparación de engines Blink/WebKit/Gecko en [Wikipedia](https://en.wikipedia.org/wiki/Comparison_of_browser_engines) y nota de desarrolladores de Blink [Chromium FAQ](https://www.chromium.org/blink/developer-faq/).
+        </p>
+      </div>
+    </section>
+
+    <section class="container" data-aos="fade-up">
+      <h3 class="section-title">3) ¿Cómo se ve una aplicación web en un explorador del celular?</h3>
+      <p class="section-sub">
+        El diseño responsive asegura que los componentes se adapten (rejillas, tipografías, imágenes). Es esencial probar en móviles reales y emuladores (tamaños, densidades, gestos, teclado virtual, red 3G/4G).
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">
+            <!-- Mobile icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#00c2ff"><path d="M7 2h10a2 2 0 012 2v16a2 2 0 01-2 2H7a2 2 0 01-2-2V4a2 2 0 012-2zm5 19a1 1 0 100-2 1 1 0 000 2z"/></svg>
+          </div>
+          <h4>Simulación (maqueta)</h4>
+          <div class="device" data-aos="flip-up">
+            <div class="device-notch"></div>
+            <div class="device-screen">
+              <div class="skeleton big"></div>
+              <div class="skeleton mt" style="width:70%"></div>
+              <div class="skeleton mt"></div>
+              <div class="skeleton mt"></div>
+              <div class="skeleton mt" style="width:80%"></div>
+              <div class="skeleton big" style="margin-top:14px"></div>
+              <div class="skeleton mt"></div>
+              <div class="skeleton mt" style="width:60%"></div>
+            </div>
+          </div>
+          <p class="meta" style="margin-top:10px">La maqueta sugiere jerarquía y espacios táctiles adecuados (44px+), textos legibles (≥16px) y navegación accesible.</p>
+        </div>
+        <div class="card">
+          <h4>Checklist responsive y móviles</h4>
+          <ul class="list">
+            <li>Breakpoints clave (por ejemplo, 360–414px, 768px, 1024px).</li>
+            <li>Imágenes responsivas (srcset/sizes) y formatos modernos (WebP/AVIF como fallback).</li>
+            <li>Gestión del teclado virtual (inputs y scroll), safe-areas (iOS), dark mode opcional.</li>
+            <li>Pruebas de rendimiento móvil (throttling de CPU/red) y métricas Core Web Vitals móviles.</li>
+          </ul>
+          <div class="kb">Consejo: combina emulador del navegador con pruebas en dispositivos físicos para validar gestos, brillo, densidad y conectividad real.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" data-aos="fade-up">
+      <h3 class="section-title">4) ¿Qué elementos se deben probar en una aplicación web?</h3>
+      <p class="section-sub">Cobertura recomendada: funcionalidad, compatibilidad, rendimiento, seguridad y usabilidad.</p>
+
+      <div class="cards">
+        <div class="card">
+          <div class="icon">
+            <!-- Funcionalidad -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#2dd4bf"><path d="M9 11l3 3L22 4l-2-2-8 8-3-3-9 9 2 2z"/></svg>
+          </div>
+          <h4>Funcionalidad</h4>
+          <ul class="list">
+            <li>Flujos críticos: registro, login, búsqueda, carrito/checkout.</li>
+            <li>Validaciones de formularios y estados vacíos/errores.</li>
+            <li>Enlaces, rutas, APIs y manejo de errores HTTP.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <!-- Compatibilidad -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#6c5ce7"><path d="M4 5h16v4H4V5zm0 6h10v4H4v-4zm0 6h16v2H4v-2z"/></svg>
+          </div>
+          <h4>Compatibilidad</h4>
+          <ul class="list">
+            <li>Navegadores (Chrome, Edge, Firefox, Safari) y OS (Win, macOS, iOS, Android).</li>
+            <li>Tamaños/densidades de pantalla y periféricos (táctil/ratón).</li>
+            <li>Internacionalización (acentos, RTL, moneda/fecha).</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <!-- Rendimiento -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#00c2ff"><path d="M12 3a9 9 0 00-9 9h2a7 7 0 1114 0h2a9 9 0 00-9-9zm-1 9l-6 6 1.41 1.41L12.83 13H11z"/></svg>
+          </div>
+          <h4>Rendimiento</h4>
+          <ul class="list">
+            <li>TTFB, LCP, CLS, INP (Core Web Vitals) y uso de CPU/memoria.</li>
+            <li>Waterfall: DNS, SSL, conexiones, caché y compresión.</li>
+            <li>Optimización de imágenes, fuentes y división de JS/CSS.</li>
+          </ul>
+          <p class="meta">Apóyate en <a href="https://tools.pingdom.com/" target="_blank" rel="noopener">Pingdom Tools</a> para waterfall y tiempos.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <!-- Seguridad -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#ef4444"><path d="M12 1l9 4v6c0 5-3.8 9.7-9 11-5.2-1.3-9-6-9-11V5l9-4zm0 6a3 3 0 00-3 3v2H8v5h8v-5h-1V10a3 3 0 00-3-3z"/></svg>
+          </div>
+          <h4>Seguridad</h4>
+          <ul class="list">
+            <li>HTTPS, HSTS, políticas de cabeceras (CSP, X-Frame-Options, COOP/COEP).</li>
+            <li>Protección CSRF/XSS, validaciones servidor/cliente.</li>
+            <li>Dependencias auditadas y secretos fuera del cliente.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="icon">
+            <!-- Usabilidad -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm-7 9a7 7 0 0114 0H5z"/></svg>
+          </div>
+          <h4>Usabilidad y Accesibilidad</h4>
+          <ul class="list">
+            <li>Navegación clara, foco visible, contraste AA/AAA.</li>
+            <li>Lectores de pantalla, etiquetas ARIA, orden de tabulación.</li>
+            <li>Feedback en errores y tiempos de espera; micro-interacciones.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h4>Iconografía de apoyo</h4>
+          <p class="meta">Cada tipo de prueba se acompaña de un ícono (arriba) para facilitar la identificación visual durante el proceso.</p>
+          <div class="kb">Sugerencia: construye una matriz de trazabilidad que cruce “Requisito ↔ Caso de Prueba ↔ Resultado ↔ Evidencia (captura/URL/registro)”.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" data-aos="fade-up">
+      <div class="hero-cta">
+        <a href="#referencias" class="btn">Ir a fuentes</a>
+        <a href="#top" class="btn secondary">Volver arriba</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="referencias">
+    <div class="container foot-grid">
+      <div>
+        <h4 style="margin:0 0 8px;font-family:Poppins;">Créditos</h4>
+        <p>Desarrollado por Andres Giovanny Vasco [giovasdev]</p>
+        <div class="hero-cta">
+          <a href="#secciones" class="btn">Explora más sobre pruebas web</a>
+        </div>
+        <div class="social">
+          <a href="#" aria-label="Twitter" title="Twitter">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#a5c8ff"><path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.25 4.25 0 001.86-2.34 8.5 8.5 0 01-2.7 1.03 4.24 4.24 0 00-7.22 3.86A12.05 12.05 0 013 4.8a4.24 4.24 0 001.31 5.66 4.2 4.2 0 01-1.92-.53v.05a4.24 4.24 0 003.4 4.16 4.24 4.24 0 01-1.91.07 4.24 4.24 0 003.96 2.95A8.5 8.5 0 012 19.55a12 12 0 006.49 1.9c7.8 0 12.07-6.46 12.07-12.07 0-.18 0-.36-.01-.54A8.63 8.63 0 0022.46 6z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#a5c8ff"><path d="M6.94 21H3.56V8.56h3.38V21zM5.25 7.03a1.96 1.96 0 110-3.93 1.96 1.96 0 010 3.93zM21 21h-3.38v-6.02c0-1.44-.03-3.3-2.01-3.3-2.01 0-2.32 1.57-2.32 3.19V21H9.9V8.56h3.24v1.69h.05c.45-.85 1.55-1.75 3.19-1.75 3.41 0 4.05 2.24 4.05 5.16V21z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="refs">
+        <h4 style="margin:0 0 8px;font-family:Poppins;">Referencias</h4>
+        <a href="https://dnschecker.org/" target="_blank" rel="noopener">DNS Checker - DNS Propagation</a>
+        <a href="https://www.whatsmydns.net/" target="_blank" rel="noopener">whatsmydns.net - Global DNS Checker</a>
+        <a href="https://tools.pingdom.com/" target="_blank" rel="noopener">Pingdom Tools - Website Speed Test</a>
+        <a href="https://www.pingdom.com/solution/website-speed-testing/" target="_blank" rel="noopener">Pingdom - Website Speed Testing Overview</a>
+        <a href="https://en.wikipedia.org/wiki/Comparison_of_browser_engines" target="_blank" rel="noopener">Wikipedia - Comparison of browser engines</a>
+        <a href="https://www.chromium.org/blink/developer-faq/" target="_blank" rel="noopener">Chromium - Blink Developer FAQ</a>
+      </div>
+      <div>
+        <h4 style="margin:0 0 8px;font-family:Poppins;">Notas</h4>
+        <ul class="list" style="margin-top:0">
+          <li>La propagación DNS puede tardar 24–48h; valida en múltiples regiones.</li>
+          <li>En iOS, todos los navegadores usan WebKit (puede haber diferencias respecto a Android/desktop).</li>
+          <li>Evalúa Core Web Vitals en móvil y desktop; optimiza imágenes, caché y JS crítico.</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" integrity="sha512-A7AYk1b0rQ0zv1pM7kWcGvKQJmHq8J0T/0jYJb7sV+I6Q5l7m0TtV0FQm3w2N2M7fVxyKc0R3w0YbVvFJQmR5w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    AOS.init({ duration: 700, once: true, offset: 80 });
+  </script>
+</body>
+</html>
